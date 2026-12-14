@@ -22,7 +22,7 @@ Write a topic map: minute ranges, speaker, one line each, the strongest claims/n
 Check for a teaser already in the master, burned-in name cards, and a burned-in logo (changes pop-up placement).
 
 ## 2. Full episode
-- rabet-teaser: pick 5–9 moments (◆ teaser lines), build the teaser.
+- rabet-teaser: pick 7–14 moments (◆ teaser lines), build the **high-energy teaser with marker explainers** (rabet-teaser §2b, the Ep 4 v3 recipe: zooms, jump cuts, zoom-blur transitions, music bed, 6–8 hand-drawn explainers, logo sting). Show the beat list + explainer list for review first.
 - Assemble: teaser → intro logo → episode → outro logo (`~/.rabet-reels.json` episodes.intro/outro).
 - rabet-namecards: one card per speaker on their first solo shot after the intro (◆ card times).
 - rabet-subscribe: after the name cards, middle topic change, before the outro during the host's closing (◆ times).

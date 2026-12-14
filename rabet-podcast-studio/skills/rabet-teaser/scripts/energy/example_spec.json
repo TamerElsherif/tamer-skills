@@ -1,0 +1,420 @@
+{
+ "name": "Ep4_Teaser",
+ "source": "<Episode folder>/EP 4 - Alaa Saggaa-Original video-unedited.mp4",
+ "words": "episodes/episode.words.json",
+ "shots": "episodes/shots.json",
+ "anchors": {
+  "Alaa": [
+   0.6,
+   0.24
+  ],
+  "Haitham": [
+   0.36,
+   0.26
+  ],
+  "split": [
+   0.5,
+   0.3
+  ]
+ },
+ "logo": "<Assets>/Intro - Outro/Intro-Logo-AE.mp4",
+ "label": "label.png",
+ "music": {
+  "file": "ep2_music_bed.wav",
+  "loop_in": 16.0,
+  "loop_from": 24.17,
+  "loop_to": 36.2
+ },
+ "beats": [
+  {
+   "id": "mindset-question",
+   "who": "Haitham",
+   "cuts": [
+    [
+     [
+      174.84,
+      179.3
+     ],
+     [
+      "push",
+      1.0,
+      1.14
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "not-fahlawa",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      1038.18,
+      1041.88
+     ],
+     [
+      "punch",
+      1.0,
+      1.25,
+      2.2
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "20-years",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      451.9,
+      455.86
+     ],
+     [
+      "punch",
+      1.05,
+      1.28,
+      2.45
+     ]
+    ]
+   ],
+   "trans_after": true
+  },
+  {
+   "id": "you-own-it",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      291.66,
+      296.56
+     ],
+     [
+      "push",
+      1.12,
+      1.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "forget-branding",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      565.96,
+      569.48
+     ],
+     [
+      "punch",
+      1.0,
+      1.22,
+      2.0
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "pretenders",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      709.28,
+      716.4
+     ],
+     [
+      "punch",
+      1.0,
+      1.24,
+      5.6
+     ]
+    ]
+   ],
+   "trans_after": true
+  },
+  {
+   "id": "technical-hat",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      986.84,
+      989.4
+     ],
+     [
+      "push",
+      1.0,
+      1.08
+     ]
+    ],
+    [
+     [
+      990.22,
+      992.22
+     ],
+     [
+      "hold",
+      1.22
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "problem-not-there",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      1241.56,
+      1243.28
+     ],
+     [
+      "hold",
+      1.0
+     ]
+    ],
+    [
+     [
+      1249.04,
+      1251.94
+     ],
+     [
+      "punch",
+      1.1,
+      1.3,
+      1.4
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "once-only",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      1517.02,
+      1521.16
+     ],
+     [
+      "push",
+      1.0,
+      1.16
+     ]
+    ]
+   ],
+   "trans_after": true
+  },
+  {
+   "id": "never-stuck",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      1985.76,
+      1988.75
+     ],
+     [
+      "punch",
+      1.0,
+      1.25,
+      1.4
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "overnight-engineer",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      2133.5,
+      2139.64
+     ],
+     [
+      "punch",
+      1.0,
+      1.22,
+      3.2
+     ]
+    ]
+   ],
+   "trans_after": true
+  },
+  {
+   "id": "month-to-week",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      2624.02,
+      2633.12
+     ],
+     [
+      "push",
+      1.0,
+      1.14
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "3-for-10",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      2646.36,
+      2652.45
+     ],
+     [
+      "punch",
+      1.05,
+      1.28,
+      4.6
+     ]
+    ]
+   ],
+   "trans_after": true
+  },
+  {
+   "id": "show-the-value",
+   "who": "Alaa",
+   "cuts": [
+    [
+     [
+      2911.5,
+      2913.88
+     ],
+     [
+      "hold",
+      1.0
+     ]
+    ],
+    [
+     [
+      2916.4,
+      2919.36
+     ],
+     [
+      "hold",
+      1.14
+     ]
+    ],
+    [
+     [
+      2919.36,
+      2925.1
+     ],
+     [
+      "push",
+      1.0,
+      1.25
+     ]
+    ]
+   ]
+  }
+ ],
+ "explainers": [
+  {
+   "type": "counter",
+   "beat": "20-years",
+   "word": "20",
+   "value": 20,
+   "label": "سنة خبرة"
+  },
+  {
+   "type": "stamp",
+   "beat": "you-own-it",
+   "word": "المسؤول",
+   "lines": [
+    "المسؤول",
+    "الأول والأخير"
+   ],
+   "then": {
+    "word": "team",
+    "text": "حتى لو معاك team"
+   }
+  },
+  {
+   "type": "strike",
+   "beat": "forget-branding",
+   "from": {
+    "word": "personal",
+    "text": "personal branding"
+   },
+   "to": {
+    "word": "سمعة",
+    "text": "سمعة"
+   }
+  },
+  {
+   "type": "swap",
+   "beat": "technical-hat",
+   "icon": "hat",
+   "from": {
+    "word": "technical",
+    "text": "Technical"
+   },
+   "to": {
+    "word": "business",
+    "text": "Business"
+   }
+  },
+  {
+   "type": "search",
+   "beat": "problem-not-there",
+   "word": "مشكلة",
+   "q": "مشكلة؟",
+   "answer": {
+    "word": "موجودة",
+    "text": "مش موجودة!"
+   }
+  },
+  {
+   "type": "pop",
+   "beat": "once-only",
+   "word": "مرة",
+   "big": "1",
+   "label": "مرة واحدة بس"
+  },
+  {
+   "type": "calendar",
+   "beat": "month-to-week",
+   "from": {
+    "word": "شهر",
+    "n": "30",
+    "label": "شهر"
+   },
+   "via": {
+    "word": "AI",
+    "text": "AI"
+   },
+   "to": {
+    "word": "أسبوع",
+    "n": "7",
+    "label": "أسبوع"
+   }
+  },
+  {
+   "type": "jump",
+   "beat": "3-for-10",
+   "from": {
+    "word": "3",
+    "text": "3 ج"
+   },
+   "to": {
+    "word": "10",
+    "text": "10 ج"
+   },
+   "end": {
+    "word": "منطقي",
+    "text": "؟!"
+   }
+  }
+ ],
+ "_comment": "Ep 4 teaser v3 (Alaa Saggaa). Paths are relative to this file; point them at your episode."
+}

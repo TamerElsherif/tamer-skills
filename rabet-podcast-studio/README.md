@@ -29,7 +29,7 @@ skills, so you (or a partner) can come back after months and get the same qualit
 | Say this… | Skill that runs |
 |---|---|
 | "Process the Episode 4 recording, review-first" | **rabet-studio**: the whole pipeline |
-| "Make a 45-second teaser for this episode" / "cold open for this reel" | **rabet-teaser** |
+| "Make a 45-second teaser for this episode" / "cold open for this reel" / "a high-energy teaser with explainers" | **rabet-teaser** |
 | "Split the episode into mini episodes" / "one episode about X from all over the recording" | **rabet-episodes** |
 | "Make the next reel" / "reels from these moments" | **rabet-reels** |
 | "Add the subscribe button at 4:30 and 32:03" | **rabet-subscribe** |
@@ -98,6 +98,22 @@ You get a list of moments first (time · speaker · first…last words · why it
 snapped into a real word gap and checked by transcribing each piece on its own.
 
 <img src="docs/images/teaser-frame.jpg" width="60%" alt="Teaser frame">
+
+> Make the full-episode teaser, high energy, with explainers.
+
+The default for full episodes since Episode 4. The skill picks 10 to 14 beats (strong claims, numbers, open
+questions) and shows them with 6 to 8 explainer ideas before rendering. One spec then drives the whole build:
+- zoom pushes and punch-ins anchored on the speaker's face
+- jump cuts inside real word gaps
+- zoom-blur transitions with a whoosh
+- the music bed, ducked under the voice
+- the logo sting at the end
+- hand-drawn marker explainers drawn on the exact word: counters, stamps, strike-and-replace, hat swaps,
+  calendars, price jumps
+
+Explainers stay off faces and split screens.
+
+<img src="docs/images/teaser-explainers.jpg" width="80%" alt="Marker explainer types">
 
 ### 3. Subscribe pop-up
 
@@ -227,7 +243,8 @@ rabet-podcast-studio/
 ├── docs/images/                screenshots of real output (Episodes 1 and 3)
 └── skills/
     ├── rabet-studio/           orchestrator: review-first or autopilot pipeline
-    ├── rabet-teaser/           teasers, promos, cold opens  (scripts/make_teaser.py)
+    ├── rabet-teaser/           teasers, promos, cold opens  (scripts/make_teaser.py; high-energy + explainers:
+    │                           scripts/energy/energy.py, marker.py, example_spec.json)
     ├── rabet-episodes/         mini / sub / topic episodes  (prep, pauses, check_edges, build, qa, brief, render_cta)
     ├── rabet-reels/            9:16 reels + SHARED ENGINE: fonts, logo, SFX, config, cutsafe, edge/tail checks,
     │                           Whisper, mattes, HyperFrames templates, thumbnail scripts, Postiz scripts
@@ -262,6 +279,15 @@ Tested on Windows 11 with an RTX 5050 (CUDA 12). GPU Whisper needs `cublas64_12.
 
 ## Changelog
 
+- **2026-12-14 · v1.5.0**: rabet-teaser has a high-energy teaser with marker explainers, the Episode 4 teaser v3
+  recipe and now the default for full episodes.
+  - `scripts/energy/energy.py` runs snap → edit → music → explain → check from one spec. The edit step does
+    face-anchored push/punch/hold zooms, jump cuts in real word gaps, zoom-blur transitions with a whoosh, a bass
+    impact and the logo sting.
+  - `marker.py` builds 8 hand-drawn explainer types as a transparent HyperFrames overlay, timed on the spoken cue
+    words. It places each graphic away from the face and waits until a split screen ends.
+  - The skill also covers swapping a new teaser into a finished "- Subscribe" episode.
+  - rabet-studio now uses this recipe.
 - **2026-11-03 · v1.4.0**: three posting sub-skills that pick the channel set: rabet-post-rabet (Rabet channels
   only), rabet-tamer-draft (Rabet scheduled, host channels as Postiz drafts a day later) and rabet-tamer (host
   channels only). New `plan_slots.py` and `references/timing.md` choose each post's day and time for the audience
