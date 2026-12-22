@@ -1,6 +1,6 @@
 ---
 name: rabet-studio
-description: One-command Rabet (رابط) Podcast production pipeline for a recorded episode — teaser/promo, intro and outro, name cards, subscribe pop-ups, mini-episode and reel suggestions and cuts, thumbnails, YouTube titles/descriptions/chapters, humanized posts, and a Postiz/Zernio posting schedule — in review-first mode (confirm each step) or autopilot (do everything, review after). Use when the user says "process this episode", "do the full package", "run the studio", "prepare episode N for publishing", or hands over a new recording and wants everything done. Part of the rabet-podcast-studio set.
+description: One-command Rabet (رابط) Podcast production pipeline for a recorded episode — teaser/promo, intro and outro, name cards, subscribe pop-ups, mini-episode and reel suggestions and cuts, teaching carousels, thumbnails, YouTube titles/descriptions/chapters, humanized posts, and a Postiz/Zernio posting schedule — in review-first mode (confirm each step) or autopilot (do everything, review after). Use when the user says "process this episode", "do the full package", "run the studio", "prepare episode N for publishing", or hands over a new recording and wants everything done. Part of the rabet-podcast-studio set.
 ---
 
 # Rabet Studio (orchestrator)
@@ -13,7 +13,7 @@ its step and follow its rules (they carry the lessons from Ep 1–3; rabet-reels
    everything with the house defaults, then hand over one review page).
 2. **Episode number + the guests' names/titles** (confirm spelling; new guest → rabet-namecards).
 3. **Output folder** (house layout: full episode in the main folder; `Thumbnails/`, `Sub-Episodes/`, `Reels/`,
-   `Teaser/` subfolders only when used). Render on a disk with space (never into a Google Drive folder).
+   `Carousels/`, `Teaser/` subfolders only when used). Render on a disk with space (never into a Google Drive folder).
 Even in autopilot: **nothing is posted or scheduled publicly without an explicit OK** (drafts only).
 
 ## 1. Understand the episode
@@ -36,10 +36,16 @@ Build with cold-open hooks (rabet-teaser), cards, pop-ups (cta in each spec), ch
 Suggest 8–15 reels from the strongest self-contained moments, alternating guests (◆ list). Build with S1 Clean,
 cover versions + thumbnails (rabet-thumbnails), tail_check / edge_check every edge.
 
+## 4b. Teaching carousels (rabet-carousels)
+One lesson per mini episode for the episode's persona: numbered steps, one drawing and one action per slide, every
+point quoted from the transcript (◆ lesson plan: persona, outcome, cover, steps with times; then ◆ one sample design
+before the rest). Output in `Carousels/`: Instagram, TikTok and LinkedIn sets + captions. Needs the mini-episode
+links for the comments, so render the final set after they exist. Works on old episodes too.
+
 ## 5. Packaging
 - rabet-thumbnails: A/B/C for the full episode; one per mini episode; covers for reels (◆ picks).
 - rabet-youtube: titles + descriptions + chapters for the full and mini episodes (◆ titles).
-- rabet-social: humanized posts (humanizer skill) for every video and platform.
+- rabet-social: humanized posts (humanizer skill) for every video and platform (carousel captions come from rabet-carousels).
 
 ## 6. Schedule (rabet-social)
 **Which channels** (ask once, in the first question if posting is in scope): use the matching posting sub-skill.
@@ -55,6 +61,7 @@ Uploads: check each file's size first. Over 100 MB (Cloudflare limit in front of
 rabet-social's temporary-URL route (`scripts/tunnel_upload.py`), and close the tunnel and remove its temp folder
 when done. Full episodes go to the playlist «Full Episodes», mini episodes to «Mini Episodes - Topics»
 (rabet-youtube "Playlists": Zernio sets it at upload; with Postiz, hand the user a Studio checklist).
+A carousel goes out on or after the day its mini episode is public (settings: rabet-carousels `references/posting.md`).
 Calendar across YouTube, LinkedIn, Facebook, Instagram, TikTok (◆ calendar), then Postiz/Zernio drafts; schedule only
 after the user approves the calendar.
 

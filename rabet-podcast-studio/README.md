@@ -2,7 +2,7 @@
 
 **One recorded episode in → a full publishing package out.** A set of Claude Code skills that turn a Rabet (رابط)
 Podcast recording (Egyptian Arabic + English, B2B tech) into a teaser, a packaged full episode, mini episodes, reels,
-thumbnails, YouTube metadata, humanized posts and a Postiz/Zernio posting schedule.
+teaching carousels, thumbnails, YouTube metadata, humanized posts and a Postiz/Zernio posting schedule.
 
 <p>
   <img src="docs/images/thumb-youtube-a.jpg" width="32%" alt="YouTube thumbnail A">
@@ -13,6 +13,9 @@ thumbnails, YouTube metadata, humanized posts and a Postiz/Zernio posting schedu
   <img src="docs/images/thumb-youtube-collage.jpg" width="32%" alt="YouTube thumbnail, collage style">
   <img src="docs/images/thumb-youtube-dark.jpg" width="32%" alt="YouTube thumbnail, dark style">
   <img src="docs/images/thumb-youtube-giant.jpg" width="32%" alt="YouTube thumbnail, giant-word style">
+</p>
+<p>
+  <img src="docs/images/carousel-slides.jpg" width="97%" alt="Step-by-step teaching carousel slides">
 </p>
 
 ---
@@ -32,6 +35,7 @@ skills, so you (or a partner) can come back after months and get the same qualit
 | "Make a 45-second teaser for this episode" / "cold open for this reel" / "a high-energy teaser with explainers" | **rabet-teaser** |
 | "Split the episode into mini episodes" / "one episode about X from all over the recording" | **rabet-episodes** |
 | "Make the next reel" / "reels from these moments" | **rabet-reels** |
+| "Carousels with the main learnings of Episode 5" / "a lesson from each Episode 1 mini episode" / "اعمل كاروسيل" | **rabet-carousels** |
 | "Add the subscribe button at 4:30 and 32:03" | **rabet-subscribe** |
 | "Make a name card for our new guest" | **rabet-namecards** |
 | "Thumbnails for the episode" / "the same thumbnail in collage and giant style" / "a cover for this Short" | **rabet-thumbnails** (asks which styles if you don't say; new styles can be added) |
@@ -54,7 +58,7 @@ bash install.sh                                           # macOS / Linux / Git 
 powershell -ExecutionPolicy Bypass -File install.ps1      # Windows PowerShell
 ```
 
-This copies the 9 skills into `~/.claude/skills/` and creates `~/.rabet-reels.json` from the example if you
+This copies the 13 skills into `~/.claude/skills/` and creates `~/.rabet-reels.json` from the example if you
 don't have one. Re-run it to update.
 
 **As one skill package** (it routes to the sub-skills inside, but they aren't separately triggerable):
@@ -82,7 +86,7 @@ Claude asks **review-first or autopilot**, confirms names, titles and the output
 
 1. Transcribes (GPU Whisper), finds shots and speakers, and builds a topic map.
 2. ◆ Suggests teaser lines, then builds teaser → intro → episode → outro, with name cards and subscribe pop-ups (◆ times).
-3. ◆ Suggests 4–7 mini episodes and 8–15 reels, then cuts them.
+3. ◆ Suggests 4–7 mini episodes and 8–15 reels, then cuts them, and ◆ turns the mini episodes into teaching carousels.
 4. ◆ Thumbnails, ◆ titles, descriptions with chapters, and humanized posts for each platform.
 5. ◆ Posting calendar, then Postiz/Zernio **drafts**.
 6. Hands over a review page listing every file and decision, and what wasn't watched end to end.
@@ -162,14 +166,33 @@ ideas). Every joint is checked afterwards on this contact sheet:
   <img src="docs/images/reel-frame.jpg" width="19%" alt="Reel frame">
 </p>
 
-### 7. YouTube text and posts
+### 7. Teaching carousels (new or old episodes)
+
+> /rabet-carousels Go back to Episode 1 and teach product managers why products fail. Show me the plan first.
+
+<img src="docs/images/carousel-ep1.jpg" width="97%" alt="Episode 1 carousel: 5 reasons products fail">
+
+Each carousel is one small lesson for one persona. The tracker shows where the viewer is, a drawing explains the step
+and «اعمل كده» says what to do. Every step quotes the episode with its time, and the script stops if the quote isn't
+in the transcript. One mini episode gives one lesson, so Episode 4 became a six-part course:
+
+<img src="docs/images/carousel-course.jpg" width="97%" alt="Six Episode 4 carousels">
+
+```bash
+python skills/rabet-carousels/scripts/make_carousel.py lesson.json --check          # sources and text rules
+python skills/rabet-carousels/scripts/make_carousel.py lesson.json --out Carousels  # Instagram + TikTok + LinkedIn sets
+```
+
+Full guide, lesson files and all 19 drawings: [`skills/rabet-carousels`](skills/rabet-carousels/README.md).
+
+### 8. YouTube text and posts
 
 > Titles, description with chapters and LinkedIn links, then LinkedIn and Facebook posts for the full episode.
 
 You get 5 titles (each paired with a thumbnail) and a humanized Egyptian-Arabic description with guest/host links
 and chapters timed to the uploaded file. Facebook and LinkedIn posts put the YouTube link in the first comment.
 
-### 8. Schedule on the right channels, at the best times
+### 9. Schedule on the right channels, at the best times
 
 > /rabet-tamer-draft reels 5 to 8, starting Thursday.
 
@@ -191,7 +214,7 @@ Channel ids and Zernio queue ids come from `~/.rabet-reels.json` (`channels`, `z
 their episode's queue with an explicit time, so the queue never moves them. Measured best times
 (Zernio `analytics_get_best_time_to_post`) replace the table only once a slot has 5+ posts behind it.
 
-### 9. Upload big videos to YouTube, into the right playlist
+### 10. Upload big videos to YouTube, into the right playlist
 
 > Upload the 6 mini episodes to the Rabet YouTube channel as private.
 
@@ -240,7 +263,7 @@ rabet-podcast-studio/
 ├── README.md                   this file
 ├── install.sh / install.ps1    copy all skills into ~/.claude/skills
 ├── .claude-plugin/plugin.json  plugin manifest
-├── docs/images/                screenshots of real output (Episodes 1 and 3)
+├── docs/images/                screenshots of real output
 └── skills/
     ├── rabet-studio/           orchestrator: review-first or autopilot pipeline
     ├── rabet-teaser/           teasers, promos, cold opens  (scripts/make_teaser.py; high-energy + explainers:
@@ -248,6 +271,7 @@ rabet-podcast-studio/
     ├── rabet-episodes/         mini / sub / topic episodes  (prep, pauses, check_edges, build, qa, brief, render_cta)
     ├── rabet-reels/            9:16 reels + SHARED ENGINE: fonts, logo, SFX, config, cutsafe, edge/tail checks,
     │                           Whisper, mattes, HyperFrames templates, thumbnail scripts, Postiz scripts
+    ├── rabet-carousels/        teaching carousels  (scripts/make_carousel.py, art.py; lesson specs in examples/)
     ├── rabet-subscribe/        subscribe pop-up  (scripts/add_subscribe.py)
     ├── rabet-namecards/        name cards  (scripts/make_namecard.py, add_namecard.py, templates/namecard.html)
     ├── rabet-thumbnails/       16:9 YouTube + 9:16 covers (uses rabet-reels scripts/templates)
@@ -266,6 +290,7 @@ rabet-podcast-studio/
 |---|---|
 | Claude Code | running the skills |
 | Python 3.11+ with `numpy`, `Pillow`, `faster-whisper` (CUDA for speed) | cuts, checks, transcription |
+| Google Chrome, Chromium or Edge | carousel slides |
 | `ffmpeg` + `ffprobe` (v7+; v8 tested) | every render; NVIDIA NVENC used when present, else libx264 |
 | Node 18+ and `npx hyperframes@0.8.163` | reels, thumbnails, name cards, subscribe pop-up render |
 | `onnxruntime-gpu` (optional) | fast speaker mattes for reels |
@@ -279,6 +304,10 @@ Tested on Windows 11 with an RTX 5050 (CUDA 12). GPU Whisper needs `cublas64_12.
 
 ## Changelog
 
+- **2026-12-22 · v1.6.0**: new sub-skill rabet-carousels. It turns an episode or its mini episodes, new or old, into
+  teaching carousels for a persona: step tracker, one drawing and one action per slide, sources checked against the
+  transcript, separate Instagram, TikTok and LinkedIn sets, captions and a review page. rabet-studio runs it after the
+  reels (step 4b).
 - **2026-12-14 · v1.5.0**: rabet-teaser has a high-energy teaser with marker explainers, the Episode 4 teaser v3
   recipe and now the default for full episodes.
   - `scripts/energy/energy.py` runs snap → edit → music → explain → check from one spec. The edit step does

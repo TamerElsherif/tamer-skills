@@ -1,6 +1,6 @@
 ---
 name: rabet-podcast-studio
-description: Skill set for producing and publishing Rabet (رابط) Podcast content — Egyptian Arabic + English, B2B tech — from one recorded episode: full-episode packaging (teaser, intro/outro, name cards, subscribe pop-ups), mini/sub-episodes, 9:16 reels, thumbnails, YouTube titles/descriptions/chapters, humanized posts and Postiz/Zernio scheduling. Use for any Rabet video task; it routes to the right sub-skill (rabet-studio, rabet-teaser, rabet-episodes, rabet-reels, rabet-subscribe, rabet-namecards, rabet-thumbnails, rabet-youtube, rabet-social, and the posting sub-skills rabet-post-rabet, rabet-tamer-draft, rabet-tamer).
+description: Skill set for producing and publishing Rabet (رابط) Podcast content — Egyptian Arabic + English, B2B tech — from one recorded episode: full-episode packaging (teaser, intro/outro, name cards, subscribe pop-ups), mini/sub-episodes, 9:16 reels, teaching carousels (كاروسيل), thumbnails, YouTube titles/descriptions/chapters, humanized posts and Postiz/Zernio scheduling. Use for any Rabet video task; it routes to the right sub-skill (rabet-studio, rabet-teaser, rabet-episodes, rabet-reels, rabet-carousels, rabet-subscribe, rabet-namecards, rabet-thumbnails, rabet-youtube, rabet-social, and the posting sub-skills rabet-post-rabet, rabet-tamer-draft, rabet-tamer).
 ---
 
 # Rabet Podcast Studio
@@ -13,6 +13,7 @@ This folder is a plugin: the skills live in `skills/`. Pick the one that fits th
 | Teaser, promo, trailer, highlights, cold open, hook | `skills/rabet-teaser` |
 | Mini / sub / topic episodes from a full episode | `skills/rabet-episodes` |
 | 9:16 reels from a clip sheet or moments | `skills/rabet-reels` |
+| Carousel, swipe / photo / document post, main learnings as slides | `skills/rabet-carousels` |
 | Subscribe button / pop-up / CTA on a video | `skills/rabet-subscribe` |
 | Name card / lower third for a guest | `skills/rabet-namecards` |
 | YouTube thumbnail, Reels/Shorts/TikTok cover | `skills/rabet-thumbnails` |
